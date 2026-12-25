@@ -1,9 +1,155 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Church 3D Preview</title>
-<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
-<style>body { margin: 0; } model-viewer { width: 100vw; height: 100vh; background: #e7e4dc; }</style>
-<model-viewer src="church.glb" alt="Approximate 3D model of the church" camera-controls shadow-intensity="1"></model-viewer>
+<title>Word audit — which language is this?</title>
+<meta name="description" content="Double-blind word-level language audit: label each word as it appears in a model's own output.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="topbar"><div class="topbar-fill" id="bar"></div></div>
+
+<main>
+  <!-- ── intro ─────────────────────────────────────────────────────────── -->
+  <section id="intro">
+    <header class="masthead">
+      <span class="glyph" aria-hidden="true"></span>
+      <div class="mast-title">
+        <h1>Word audit</h1>
+        <p class="sub">Which language is this word, in this sentence?</p>
+        <p class="facts"><span id="m-items">—</span> words<span class="sep"></span>two reviewers,
+          independently<span class="sep"></span>stored in this browser</p>
+      </div>
+    </header>
+
+    <p class="lede">
+      A machine put English sentences into Luxembourgish. Sometimes the word that lands there is not
+      Luxembourgish. You are the referee: judge the tinted word <em>as it is written in that
+      position</em>. One key, then the next.
+    </p>
+
+    <div class="pick">
+      <p class="pick-q">I am reviewer</p>
+      <div class="who">
+        <button data-who="A"><span>A</span><small>sheet A</small></button>
+        <button data-who="B"><span>B</span><small>sheet B</small></button>
+      </div>
+      <p class="pick-hint" id="resume-hint"></p>
+    </div>
+
+    <article class="card demo">
+      <h2><i>01</i>Try one</h2>
+      <p class="demo-lead">One of the set, up front so the drill is obvious. Press anything — nothing
+        is recorded here.</p>
+      <p class="word" id="demo-word">…</p>
+      <p class="ctx" id="demo-ctx"></p>
+      <div class="labels-row" id="demo-labels"></div>
+      <p class="demo-after" id="demo-after" hidden>Good. That is the whole job.</p>
+    </article>
+
+    <div class="duo">
+      <section class="card">
+        <h2><i>02</i>The six answers</h2>
+        <ul class="labels">
+          <li><span class="key k-L">L</span><span>Valid Luxembourgish here — standard, or an attested variant the orthography allows.</span></li>
+          <li><span class="key k-G">G</span><span>German here — a reader would take it for German in this position.</span></li>
+          <li><span class="key k-E">E</span><span>English here.</span></li>
+          <li><span class="key k-F">F</span><span>French here.</span></li>
+          <li><span class="key k-X">X</span><span>None of them: a fragment, a misspelling, an invented form.</span></li>
+          <li><span class="key k-A">A</span><span>Truly torn between two — say which in the note.</span></li>
+        </ul>
+        <p class="footnote">Not the language the word most resembles in a dictionary: the language a
+          reader would see standing in that position.</p>
+      </section>
+      <section class="card">
+        <h2><i>03</i>Three rules</h2>
+        <ol class="rules-list">
+          <li>Judge the word <em>in this context</em>, not in isolation. The sentence is the model's own output.</li>
+          <li>If the official Luxembourgish dictionary lists the form, it is <strong>L</strong> — even when German spells it identically.</li>
+          <li>If Luxembourgish writing actively avoids the form, it is <strong>G</strong> — even if someone might say it aloud.</li>
+        </ol>
+        <p class="footnote">Two people label the same set without talking to each other. Both files
+          should be sent before any comparison.</p>
+      </section>
+    </div>
+  </section>
+
+  <!-- ── item ──────────────────────────────────────────────────────────── -->
+  <section id="work" hidden>
+    <header class="hdr">
+      <div class="hdr-left">
+        <span id="who-badge">A</span>
+        <span class="count"><b id="n-done">0</b><span class="dim"> / <span id="n-total">0</span></span></span>
+      </div>
+      <div class="mix" id="mix" title="your mix so far"></div>
+      <div class="hdr-right">
+        <button id="btn-prev" class="ghost" title="previous (←)">←</button>
+        <button id="btn-next" class="ghost" title="next (→)">→</button>
+        <button id="btn-menu" class="ghost" title="menu">☰</button>
+      </div>
+    </header>
+
+    <article class="card item">
+      <p class="pos" id="pos">—</p>
+      <p class="word" id="word">…</p>
+      <p class="ctx" id="ctx"></p>
+      <div class="labels-row" id="labels" role="group" aria-label="choose a label"></div>
+      <div class="note-row">
+        <input id="note" type="text" placeholder="note (optional) — e.g. &ldquo;L/G, both defensible here&rdquo;" autocomplete="off" spellcheck="false">
+        <button id="btn-undo" class="ghost" title="undo last (U)">undo</button>
+      </div>
+      <p class="kbd"><span><b>L G E F X A</b> answer</span><span><b>← →</b> move</span><span><b>U</b> undo</span><span><b>?</b> help</span></p>
+    </article>
+
+    <section id="finish" class="card" hidden>
+      <h2>Everything is labelled</h2>
+      <p>Send this file back unchanged — the name says which reviewer it is.</p>
+      <div class="row">
+        <button id="btn-csv" class="primary">download my answers (.csv)</button>
+        <button id="btn-json" class="ghost">backup (.json)</button>
+      </div>
+      <p class="footnote" id="finish-status"></p>
+    </section>
+  </section>
+
+  <!-- ── menu ──────────────────────────────────────────────────────────── -->
+  <section id="menu" class="card" hidden>
+    <h2>Menu</h2>
+    <p><span id="m-count"></span></p>
+    <div class="row">
+      <button id="btn-csv2" class="primary">download answers so far (.csv)</button>
+      <button id="btn-json2" class="ghost">backup (.json)</button>
+      <button id="btn-export-report" class="ghost">copy a status line</button>
+    </div>
+    <hr>
+    <p class="footnote">Starting over clears your saved answers for this reviewer. It does not touch the other reviewer's data.</p>
+    <div class="row">
+      <button id="btn-restart" class="ghost danger">start over</button>
+      <button id="btn-close" class="ghost">back</button>
+    </div>
+  </section>
+
+  <!-- ── help ──────────────────────────────────────────────────────────── -->
+  <div id="help" class="scrim" hidden><div class="card help">
+    <h2>Keyboard</h2>
+    <ul class="kbd-list">
+      <li><b>L G E F X A</b><span>label the word</span></li>
+      <li><b>← →</b><span>previous / next</span></li>
+      <li><b>U</b><span>undo the last answer</span></li>
+      <li><b>Enter</b><span>save a note and move on</span></li>
+      <li><b>?</b><span>this panel</span></li>
+    </ul>
+    <p class="footnote">Answering jumps to the next unlabelled word, so you can keep a rhythm and fill the gaps later.</p>
+    <button id="btn-help-close" class="primary">got it</button>
+  </div></div>
+</main>
+
+<footer>
+  <span>double-blind · no account, no server, no analytics — answers leave this browser only when you download them</span>
+</footer>
+
+<script src="data/items.js"></script>
+<script src="app.js"></script>
+</body>
 </html>

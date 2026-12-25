@@ -1,0 +1,174 @@
+:root{
+  --paper:#f6f5f1; --card:#fffefb; --ink:#17191d; --dim:#6c7078; --line:#dcd8cf;
+  --red:#9c2b25; --blue:#2c4f7c; --green:#2f6b4a; --amber:#8a6414; --plum:#6b3560; --grey:#7a7d83;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+main{max-width:660px;margin:0 auto;padding:34px 20px 90px}
+h1{font-size:26px;letter-spacing:-.2px;margin:0 0 14px}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.09em;color:var(--dim);margin:26px 0 10px;font-weight:600}
+p{margin:0 0 12px}
+.lede{color:#31353b}
+.dim{color:var(--dim)}
+strong{font-weight:600}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:24px 26px;margin-bottom:18px;
+}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px}
+
+/* progress rail */
+.topbar{position:fixed;inset:0 0 auto 0;height:3px;background:#e7e3da;z-index:20}
+.topbar-fill{height:100%;width:0;background:var(--red);transition:width .28s ease}
+
+/* rules */
+.labels{list-style:none;margin:0;padding:0}
+.labels li{display:flex;gap:12px;align-items:baseline;padding:7px 0;border-bottom:1px dashed #eae6de}
+.labels li:last-child{border-bottom:0}
+.key{
+  flex:none;width:26px;height:26px;border-radius:6px;display:grid;place-items:center;
+  font-weight:600;font-size:14px;color:#fff;
+}
+.k-L{background:var(--green)} .k-G{background:var(--red)} .k-E{background:var(--blue)}
+.k-F{background:var(--plum)} .k-X{background:var(--grey)} .k-A{background:var(--amber)}
+.rules-list{margin:0;padding-left:19px;color:#31353b;font-size:15px}
+.rules-list li{padding:3px 0}
+.footnote{font-size:13.5px;color:var(--dim);line-height:1.55}
+
+/* masthead: a nameplate, not a hero */
+.masthead{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;
+  padding:0 0 14px;border-bottom:2px solid var(--ink);margin-bottom:20px}
+.glyph{width:14px;height:14px;background:var(--red);margin-top:9px;flex:none}
+.masthead h1{font-size:30px;letter-spacing:-.6px;margin:0;line-height:1.1}
+.sub{margin:4px 0 0;color:#4a4e55;font-size:16px}
+.facts{margin:10px 0 0;font-size:12.5px;color:var(--dim);font-variant-numeric:tabular-nums}
+.facts span:first-child{color:var(--ink);font-weight:600}
+.facts .sep{display:inline-block;width:3px;height:3px;border-radius:50%;background:#c3bdb2;
+  margin:0 9px 2px;vertical-align:middle}
+
+/* section numerals give the page an order without headings shouting */
+h2 i{font-style:normal;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  color:var(--red);font-size:12px;letter-spacing:.04em;margin-right:8px;vertical-align:1px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.duo .card{margin-bottom:0}
+
+/* reviewer choice: a band you answer, not a form */
+.pick{display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  background:#efece5;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:20px 0}
+.pick-q{margin:0;font-weight:600}
+.who{display:flex;gap:10px}
+.who button{
+  display:grid;justify-items:center;gap:1px;min-width:74px;padding:8px 12px 7px;cursor:pointer;
+  background:#fff;border:1px solid var(--line);border-radius:9px;color:var(--ink);
+}
+.who button span{font-size:21px;font-weight:600;line-height:1}
+.who button small{font-size:11px;color:var(--dim);letter-spacing:.02em}
+.who button:hover{border-color:var(--ink);background:#fbfaf7}
+.pick-hint{margin:0;font-size:13.5px;color:var(--dim);flex:1;min-width:180px}
+
+/* try-one demo: the interface, explained by using it */
+.demo{background:#fffdf8;border-left:3px solid var(--red)}
+.demo-lead{font-size:14.5px;color:var(--dim);margin:0 0 16px}
+.demo .word{font-size:34px}
+.demo .ctx{margin-bottom:18px}
+.demo .lbl{padding:9px 0 7px}
+.demo-after{margin:14px 0 0;font-size:14.5px;color:var(--green)}
+.inline{background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer;
+  padding:0 1px;color:var(--ink);font:inherit;font-size:13.5px}
+.inline:hover{border-bottom-color:var(--ink)}
+
+/* header over the work */
+.hdr{display:flex;align-items:center;gap:14px;padding:0 4px 12px}
+.hdr-left{display:flex;align-items:baseline;gap:10px}
+#who-badge{
+  font-size:12px;font-weight:600;letter-spacing:.05em;color:#fff;background:var(--ink);
+  padding:2px 8px;border-radius:99px;
+}
+.count{font-variant-numeric:tabular-nums;font-size:14px;color:var(--dim)}
+.count b{color:var(--ink);font-weight:600;font-size:16px}
+.mix{flex:1;display:flex;height:6px;border-radius:99px;overflow:hidden;background:#e9e5dd}
+.mix i{display:block;height:100%}
+.hdr-right{display:flex;gap:6px}
+
+/* the item */
+.item{padding:30px 30px 24px}
+.pos{font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);margin:0 0 16px}
+.word{
+  font-family:ui-serif,"Iowan Old Style",Georgia,"Times New Roman",serif;
+  font-size:40px;line-height:1.15;letter-spacing:-.4px;margin:0 0 6px;word-break:break-word;
+}
+.ctx{
+  font-family:ui-serif,"Iowan Old Style",Georgia,"Times New Roman",serif;
+  font-size:18px;line-height:1.65;color:#3a3e45;margin:0 0 26px;
+}
+.ctx mark{background:rgba(156,43,37,.13);color:var(--ink);padding:1px 2px;border-radius:3px;
+  box-shadow:inset 0 -2px 0 rgba(156,43,37,.45)}
+.ctx .nofind{font-style:italic;color:var(--dim)}
+
+.labels-row{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.lbl{
+  appearance:none;border:1px solid var(--line);background:#fff;border-radius:9px;
+  padding:11px 2px 9px;cursor:pointer;color:var(--ink);
+  display:grid;gap:3px;justify-items:center;transition:transform .06s ease,border-color .12s;
+}
+.lbl .lg,.lbl .nm{overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.lbl:hover{border-color:#b9b3a7;background:#fbfaf7}
+.lbl:active{transform:translateY(1px)}
+.lbl .lg{font-size:19px;font-weight:600;line-height:1}
+.lbl .nm{font-size:11px;color:var(--dim);letter-spacing:.02em;white-space:nowrap}
+.lbl[data-l="L"] .lg{color:var(--green)} .lbl[data-l="G"] .lg{color:var(--red)}
+.lbl[data-l="E"] .lg{color:var(--blue)} .lbl[data-l="F"] .lg{color:var(--plum)}
+.lbl[data-l="X"] .lg{color:var(--grey)} .lbl[data-l="A"] .lg{color:var(--amber)}
+.lbl.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+
+.note-row{display:flex;gap:8px;margin-top:14px}
+#note{
+  flex:1;border:1px solid var(--line);border-radius:8px;background:#fff;padding:9px 11px;
+  font:inherit;font-size:14.5px;color:var(--ink);
+}
+#note:focus{outline:2px solid #cfd7e2;border-color:#9fb4cc}
+.kbd{display:flex;flex-wrap:wrap;gap:14px;margin:18px 0 0;font-size:12.5px;color:var(--dim)}
+.kbd b{color:#3f434a;font-weight:600;letter-spacing:.04em}
+
+button{font:inherit}
+.ghost{
+  background:transparent;border:1px solid var(--line);border-radius:8px;padding:7px 12px;
+  cursor:pointer;color:#40444b;
+}
+.ghost:hover{background:#f2efe9}
+.ghost.danger{color:var(--red);border-color:#e4c9c6}
+.primary{
+  background:var(--ink);border:1px solid var(--ink);border-radius:8px;padding:10px 16px;
+  color:#fff;cursor:pointer;
+}
+.primary:hover{background:#2b2f35}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+
+/* help scrim */
+.scrim{position:fixed;inset:0;background:rgba(24,26,30,.42);display:grid;place-items:center;padding:20px;z-index:30}
+/* `hidden` must win over the display a class sets, or an invisible layer still eats clicks */
+[hidden]{display:none !important}
+.help{max-width:420px;margin:0}
+.kbd-list{list-style:none;margin:0 0 16px;padding:0;font-size:14.5px}
+.kbd-list li{display:flex;gap:14px;align-items:baseline;padding:6px 0;border-bottom:1px dashed #eae6de}
+.kbd-list b{width:78px;flex:none;font-weight:600;letter-spacing:.04em;color:#31353b}
+.kbd-list span{color:var(--dim)}
+
+footer{
+  max-width:660px;margin:26px auto 0;padding:14px 20px 46px;
+  border-top:1px solid var(--line);font-size:12.5px;color:#8b8f96;
+}
+@media (max-width:760px){ .duo{grid-template-columns:1fr} }
+@media (max-width:560px){
+  .word{font-size:32px}
+  .ctx{font-size:16.5px}
+  .labels-row{grid-template-columns:repeat(3,1fr)}
+  .card{padding:20px 18px}
+  .item{padding:24px 18px 20px}
+}

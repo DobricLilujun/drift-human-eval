@@ -1,0 +1,4 @@
+# Static site: nothing to build, the repository root is the publish directory.
+[build]
+  command = "true"
+  publish = "."
