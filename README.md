@@ -4,7 +4,8 @@ A self-contained web page for the word-level audit: two reviewers independently 
 inside model output, so an automatic language tag can be measured against human judgement instead of
 asserted. No build step, no server, no accounts — the whole app is three files plus the item list.
 
-**Live site:** see the deployment linked from this repository's Netlify integration (pushes here become versions).
+**Live site:** https://marvelous-llama-5851e9.netlify.app
+(the repository is connected to Netlify — a push here becomes a new version.)
 
 ## What a reviewer does
 
