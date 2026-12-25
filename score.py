@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import re
 import math
 import sys
 from collections import Counter, defaultdict
@@ -37,7 +38,10 @@ def cohen_kappa(a: list[str], b: list[str]) -> float:
 
 # a human label counts as confirming each automated tag when it agrees on the language; "A" with
 # the automated language among the stated pair counts as partial, scored 0.5 -- reported separately.
-CONFIRM = {"de": {"G"}, "lb": {"L"}, "en": {"E"}, "fr": {"F"}, "other": {"X"}}
+# "shared" is the tag for a form that is valid Luxembourgish AND identical in German, so either
+# reading confirms it; leaving it out would report a precision of 0 for a category the tag defines as
+# true in both languages.
+CONFIRM = {"de": {"G"}, "lb": {"L"}, "en": {"E"}, "fr": {"F"}, "other": {"X"}, "shared": {"L", "G"}}
 
 
 def main() -> int:
@@ -81,7 +85,7 @@ def main() -> int:
               f"   (A-vs-B exact agree on this category: {sum(x == y for x, y in pairs) / len(pairs):.3f})")
         if tag == "de" and a.de_strata:
             p_hat, plo, phi = k / n, lo, hi
-            for pair in a.de_strata.split():
+            for pair in (x for x in re.split(r"[\s,]+", a.de_strata.strip()) if x):
                 g, cnt = pair.split("=")
                 cnt = float(cnt)
                 print(f"      corrected de-only share in group '{g}': "
